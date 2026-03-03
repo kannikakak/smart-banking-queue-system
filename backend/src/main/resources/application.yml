@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: smart-banking-queue-system
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smart_banking_queue
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  security:
+    jwt:
+      secret-key: your-secret-key-change-this-in-production-min-256-bits
+      expiration: 86400000 # 24 hours in milliseconds
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.smartbanking.queue: DEBUG
+    org.springframework.security: DEBUG
